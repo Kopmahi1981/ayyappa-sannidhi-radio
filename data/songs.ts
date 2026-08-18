@@ -55,6 +55,17 @@ export const SEED_SONGS: DevotionalSong[] = [
   artwork: null,
 },
 {
+  id: 'neela-neela-neelamalayil-nandagovindam',
+  title: 'Neela Neela Neelamalayil x Samavedam',
+  artist: 'Nandagovindam Bhajans',
+  language: 'Malayalam', 
+  category: 'Harivarasanam', 
+  sourceType: 'youtube',
+  youtubeId: 'DjgQOVyhEDw',
+  duration: 469, 
+  year: 2024,
+},
+{
   id: 'yt-song-01', // Must be a unique ID across the entire array
   title: 'Song Title in English',
   originalTitle: 'పాట శీర్షిక / பாடல் தலைப்பு / ഗാന ശീർഷകം',
@@ -63,7 +74,7 @@ export const SEED_SONGS: DevotionalSong[] = [
   language: 'Telugu', // Options: 'Telugu' | 'Tamil' | 'Malayalam' | 'Kannada'
   category: 'Harivarasanam', // e.g. 'Harivarasanam', 'Sharanu Vili', 'Bhajans'
   sourceType: 'youtube',
-  youtubeId: 'BOjJGALm2kQ', // Paste your 11-character Video ID here
+  youtubeId: 'DjgQOVyhEDw', 
   duration: 312, // Duration in seconds (e.g. 5 mins 12 secs = 312)
   year: 2024,
 },

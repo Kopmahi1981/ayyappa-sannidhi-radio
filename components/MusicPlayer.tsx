@@ -14,7 +14,8 @@ import {
   Shuffle, 
   ListMusic, 
   Bell, 
-  Radio
+  Radio,
+  Sliders
 } from 'lucide-react';
 
 function formatTime(seconds: number): string {
@@ -98,9 +99,9 @@ export const MusicPlayer: React.FC = () => {
       {/* Main Controls Row */}
       <div className="flex items-center justify-between gap-2 md:gap-4">
         
-        {/* Left: Track Info Snippet */}
-        <div className="flex items-center gap-2.5 min-w-0 max-w-[200px] md:max-w-[300px]">
-          <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-lg bg-[#24170c] border border-[#523719] shrink-0 shadow-inner">
+        {/* Left: Track Info Snippet + Radio Frequency Display */}
+        <div className="flex items-center gap-2.5 min-w-0 max-w-[240px] md:max-w-[340px]">
+          <div className="relative flex items-center justify-center w-10 h-10 rounded-lg bg-[#24170c] border border-[#523719] shrink-0 shadow-inner">
             {currentSong?.sourceType === 'youtube' ? (
               <svg className="w-5 h-5 text-red-500 fill-current" viewBox="0 0 24 24">
                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
@@ -108,9 +109,22 @@ export const MusicPlayer: React.FC = () => {
             ) : (
               <Radio className="w-5 h-5 text-[#FF9933]" />
             )}
+            
+            {/* Live Radio Signal Indicator Dot */}
+            <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isPlaying ? 'bg-amber-400' : 'bg-neutral-600'}`} />
+              <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isPlaying ? 'bg-amber-500' : 'bg-neutral-600'}`} />
+            </span>
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 flex flex-col justify-center">
+            {/* Vintage Radio Band Badge */}
+            <div className="flex items-center gap-1.5 mb-0.5">
+              <span className="px-1.5 py-0.2 bg-amber-950/80 border border-amber-500/30 text-[9px] font-mono font-bold text-amber-400 rounded uppercase tracking-wider">
+                108.0 FM • SABARIMALA
+              </span>
+            </div>
+
             <h4 className="text-xs md:text-sm font-serif font-bold text-[#FDF6E2] truncate">
               {currentSong?.title || 'Swamiye Saranam Ayyappa'}
             </h4>
@@ -173,10 +187,10 @@ export const MusicPlayer: React.FC = () => {
 
         </div>
 
-        {/* Right: Volume & Song Drawer Trigger */}
+        {/* Right: Frequency Dial Trigger, Temple Bell, Volume & Song Library */}
         <div className="flex items-center gap-2 md:gap-3">
           
-          {/* Temple Bell Button */}
+          {/* Sacred Bell Button */}
           <button
             onClick={handleRingBell}
             className="p-2 rounded-lg bg-[#24170c] hover:bg-[#382312] border border-[#523719] text-[#F5D77F] active:scale-90 transition-all hidden md:flex items-center gap-1.5 text-xs"
@@ -184,6 +198,16 @@ export const MusicPlayer: React.FC = () => {
           >
             <Bell className="w-3.5 h-3.5 text-[#FF9933]" />
             <span className="text-[11px]">Chime</span>
+          </button>
+
+          {/* Radio Frequency Tuner Button */}
+          <button
+            onClick={() => setIsLibraryOpen(true)}
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1f150c] hover:bg-[#2e1d0e] border border-amber-500/30 text-amber-300 text-xs font-mono active:scale-95 transition-all"
+            title="Frequency Dial & Station List"
+          >
+            <Sliders className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-[11px] font-semibold">Tuner</span>
           </button>
 
           {/* Volume Slider (Desktop) */}

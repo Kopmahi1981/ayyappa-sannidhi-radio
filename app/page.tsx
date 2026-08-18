@@ -1,11 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import { DisclaimerModal } from '@/components/DisclaimerModal';
+import React from 'react';
 import { BackgroundScene } from '@/components/BackgroundScene';
 import { AmbientLayer } from '@/components/AmbientLayer';
 import { HeaderBar } from '@/components/HeaderBar';
-import { ShrineCenter } from '@/components/ShrineCenter';
 import { MusicPlayer } from '@/components/MusicPlayer';
 import { YouTubeEngine } from '@/components/YouTubeEngine';
 import { LocalAudioEngine } from '@/components/LocalAudioEngine';
@@ -15,8 +13,6 @@ import { SharanuGhoshaModal } from '@/components/SharanuGhoshaModal';
 import { SanctuaryInfoModal } from '@/components/SanctuaryInfoModal';
 
 export default function Home() {
-  const [isDisclaimerOpen, setIsDisclaimerOpen] = useState(false);
-
   return (
     <main className="relative w-full h-[100dvh] overflow-hidden flex flex-col justify-between select-none">
       {/* Background Visual Scene */}
@@ -30,10 +26,10 @@ export default function Home() {
       <LocalAudioEngine />
 
       {/* Top Header Bar */}
-      <HeaderBar onOpenDisclaimer={() => setIsDisclaimerOpen(true)} />
+      <HeaderBar />
 
-      {/* Center Shrine Visual & Bell Hotspot */}
-      <ShrineCenter />
+      {/* Center Shrine Visual (Commented out to show full background artwork) */}
+      {/* <ShrineCenter /> */}
 
       {/* Bottom Floating Sacred Music Player */}
       <MusicPlayer />
@@ -43,12 +39,6 @@ export default function Home() {
       <AudioUploaderModal />
       <SharanuGhoshaModal />
       <SanctuaryInfoModal />
-      
-      {/* Copyright Disclaimer Modal */}
-      <DisclaimerModal
-        isOpen={isDisclaimerOpen}
-        onClose={() => setIsDisclaimerOpen(false)}
-      />
     </main>
   );
 }

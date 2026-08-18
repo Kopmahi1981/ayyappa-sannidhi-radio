@@ -7,6 +7,9 @@ export type Category =
   | 'Harivarasanam' 
   | 'Nagar Sankeerthana' 
   | 'Pilgrimage Chants'
+  | 'Bhajans'
+  | 'Samavedam Bhajans'
+  | 'Devotional Songs'
   | 'User Upload';
 
 export type DevotionalSong = {
