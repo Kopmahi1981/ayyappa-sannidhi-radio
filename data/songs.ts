@@ -66,16 +66,29 @@ export const SEED_SONGS: DevotionalSong[] = [
   year: 2024,
 },
 {
-  id: 'yt-song-01', // Must be a unique ID across the entire array
-  title: 'Song Title in English',
-  originalTitle: 'పాట శీర్షిక / பாடல் தலைப்பு / ഗാന ശീർഷകം',
-  artist: 'Singer Name',
-  album: 'Album Name',
+  id: 'Sarana Tarangini-volume-01', // Must be a unique ID across the entire array
+  title: 'K,J YESUDAS AYYAPPA TELUGU SONGS',
+  originalTitle: 'Sarana Tarangini',
+  artist: 'K. J. Yesudas',
+  album: 'Sarana Tarangini Volume 1',
   language: 'Telugu', // Options: 'Telugu' | 'Tamil' | 'Malayalam' | 'Kannada'
-  category: 'Harivarasanam', // e.g. 'Harivarasanam', 'Sharanu Vili', 'Bhajans'
+  category: 'Padi Pooja', // e.g. 'Harivarasanam', 'Sharanu Vili', 'Bhajans'
   sourceType: 'youtube',
-  youtubeId: 'DjgQOVyhEDw', 
+  youtubeId: '6l2gVrBKaGE', 
   duration: 312, // Duration in seconds (e.g. 5 mins 12 secs = 312)
+  year: 2024,
+},
+{
+  id: '2020 Best New Year Ayyappa Telugu song ఎంతని జెప్పానేను ఏమని జెప్పా సామి', // Must be a unique ID across the entire array
+  title: 'ఎంతని జెప్పానేను ఏమని జెప్పా సామి',
+  originalTitle: 'Lord Ayyappa Swamy Telugu Devotional Songs',
+  artist: 'Charan Arjun Kamala manohari',
+  album: 'Bvm Creations',
+  language: 'Telugu', // Options: 'Telugu' | 'Tamil' | 'Malayalam' | 'Kannada'
+  category: 'Padi Pooja', // e.g. 'Harivarasanam', 'Sharanu Vili', 'Bhajans'
+  sourceType: 'youtube',
+  youtubeId: 'usx7Lig6jLw', 
+  duration: 329, // Duration in seconds (e.g. 5 mins 12 secs = 312)
   year: 2024,
 },
 ];
